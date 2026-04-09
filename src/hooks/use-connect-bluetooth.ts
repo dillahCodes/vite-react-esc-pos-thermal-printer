@@ -143,7 +143,7 @@ export function useConnectBluetooth(): UseConnectBluetoothReturn {
       localStorage.setItem("bt_autoconnect", "true");
     } catch (error: unknown) {
       console.error("Koneksi Bluetooth gagal:", error);
-      
+
       if (error instanceof DOMException && error.name === "NotFoundError") {
         setStatus("idle");
         return;
@@ -181,7 +181,7 @@ export function useConnectBluetooth(): UseConnectBluetoothReturn {
     // TEXT
     await writeInChunks(characteristic, invoice);
 
-    //  IMAGE
+    //  QR CODE
     await writeInChunks(characteristic, EscPosStyling.align.center);
     await writeInChunks(characteristic, imageCommand);
     await writeInChunks(characteristic, EscPosStyling.align.left);

@@ -172,7 +172,7 @@ export function useConnectUsb(): UseConnectUsbReturn {
     // TEXT
     await dev.transferOut(endpoint, invoice);
 
-    // QR
+    // QR CODE
     await dev.transferOut(endpoint, EscPosStyling.align.center);
     await dev.transferOut(endpoint, imageCommand);
     await dev.transferOut(endpoint, EscPosStyling.align.left);
