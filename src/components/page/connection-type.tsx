@@ -20,7 +20,7 @@ export function ConnectionType() {
 
       <CardContent className="flex flex-col my-4 gap-4">
         <RadioGroup
-          defaultValue={state.connection_type}
+          value={state.connection_type}
           onValueChange={(value: ConnectionType) => dispatch({ type: "SET_CONNECTION_TYPE", payload: value })}
           className="flex gap-4 items-center"
         >

@@ -11,8 +11,30 @@ export interface InitialState {
   connection_type: ConnectionType;
 }
 
+const getInitialConnectionType = (): ConnectionType => {
+  const isBtConnected = localStorage.getItem("bt_autoconnect") === "true";
+  const isUsbConnected = localStorage.getItem("usb_autoconnect") === "true";
+
+  if (isBtConnected && isUsbConnected) {
+    return ConnectionTypeEnum.BLUETOOTH;
+  }
+  if (isUsbConnected) {
+    return ConnectionTypeEnum.USB;
+  }
+  if (isBtConnected) {
+    return ConnectionTypeEnum.BLUETOOTH;
+  }
+
+  const saved = localStorage.getItem("current_connected") as ConnectionType | null;
+  if (saved === ConnectionTypeEnum.USB || saved === ConnectionTypeEnum.BLUETOOTH) {
+    return saved;
+  }
+
+  return ConnectionTypeEnum.BLUETOOTH;
+};
+
 const initialState: InitialState = {
-  connection_type: ConnectionTypeEnum.BLUETOOTH,
+  connection_type: getInitialConnectionType(),
 };
 
 interface ConnectionTypeContextValue {
@@ -25,6 +47,7 @@ type ConnectionTypeAction = { type: "SET_CONNECTION_TYPE"; payload: ConnectionTy
 function connectionTypeReducer(state: InitialState, action: ConnectionTypeAction): InitialState {
   switch (action.type) {
     case "SET_CONNECTION_TYPE":
+      localStorage.setItem("current_connected", action.payload);
       return { ...state, connection_type: action.payload };
 
     default:
